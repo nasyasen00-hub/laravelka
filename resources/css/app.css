@@ -1,0 +1,169 @@
+:root {
+    --pink-bg: #ffeef5;     
+    --burgundy: #6b1f38;     
+    --burgundy-light: #8b2a4a;
+    --text: #3a1f28;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: var(--pink-bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+
+header {
+    background-color: var(--burgundy);
+    padding: 18px 24px;
+}
+
+header nav {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: #ffe3ee;
+    text-decoration: none;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    transition: color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+
+
+main {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+main h1 {
+    color: var(--burgundy);
+    font-size: 32px;
+    margin-bottom: 24px;
+}
+
+main p {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+main ul {
+    list-style: none;
+    padding: 0;
+}
+
+main ul li {
+    background: #fff;
+    border-left: 4px solid var(--burgundy-light);
+    margin: 12px auto;
+    padding: 14px 18px;
+    max-width: 500px;
+    text-align: left;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(107, 31, 56, 0.08);
+}
+
+
+
+
+main table {
+    margin: 24px auto;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(107, 31, 56, 0.1);
+}
+
+main table th {
+    background-color: var(--burgundy);
+    color: #ffe3ee;
+    padding: 10px 14px;
+}
+
+main table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3d6e0;
+}
+
+main img {
+    border-radius: 6px;
+}
+
+
+
+
+main form {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(107, 31, 56, 0.1);
+    text-align: left;
+}
+
+main form input {
+    width: 100%;
+    padding: 9px 12px;
+    margin-top: 6px;
+    border: 1px solid #e3bccb;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+main form input:focus {
+    outline: none;
+    border-color: var(--burgundy-light);
+}
+
+main form button {
+    background-color: var(--burgundy);
+    color: #fff;
+    border: none;
+    padding: 11px 26px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+main form button:hover {
+    background-color: var(--burgundy-light);
+}
+
+footer {
+    background-color: var(--burgundy);
+    color: #ffe3ee;
+    text-align: center;
+    padding: 18px 24px;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 4px 0;
+}
