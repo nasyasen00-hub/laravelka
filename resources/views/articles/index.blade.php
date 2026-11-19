@@ -5,18 +5,44 @@
 @section('content')
     <h1>Все новости</h1>
 
-    @if ($articles->isEmpty())
-        <p>Пока нет ни одной новости.</p>
-    @else
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
-            @foreach ($articles as $article)
-                <div style="background: #fff; border-radius: 8px; padding: 16px; width: 300px; box-shadow: 0 2px 10px rgba(107, 31, 56, 0.1); text-align: left;">
-                    <img src="{{ asset($article->preview_image) }}" alt="{{ $article->title }}" style="width: 100%; border-radius: 4px;">
-                    <h3 style="color: #6b1f38; margin-top: 10px;">{{ $article->title }}</h3>
-                    <p style="font-size: 14px; color: #666;">{{ Str::limit($article->content, 100) }}</p>
-                    <a href="{{ route('articles.show', $article) }}" style="color: #8b2a4a; font-weight: bold;">Читать далее</a>
-                </div>
-            @endforeach
-        </div>
+    <p>
+        <a href="{{ route('articles.create') }}" class="btn">+ Создать статью</a>
+    </p>
+
+    @if (session('success'))
+        <div class="alert-success">{{ session('success') }}</div>
     @endif
+
+    @forelse ($articles as $article)
+        <div class="card">
+            <div class="card-image">
+                <a href="{{ route('articles.show', $article) }}">
+                    <img src="{{ asset($article->preview_image) }}" alt="{{ $article->title }}">
+                </a>
+            </div>
+            <div>
+                <h3><a href="{{ route('articles.show', $article) }}">{{ $article->title }}</a></h3>
+                <p>{{ \Illuminate\Support\Str::limit($article->content, 120) }}</p>
+                <p class="muted">{{ $article->created_at->format('d.m.Y H:i') }}</p>
+                <p>
+                    <div class="card-actions">
+                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
+                        
+                        <form action="{{ route('articles.destroy', $article) }}" method="POST" style="margin: 0; display: inline-block;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-small"
+                                    onclick="return confirm('Удалить статью?')">Удалить</button>
+                        </form>
+                    </div>
+                </p>
+            </div>
+        </div>
+    @empty
+        <p>Пока нет ни одной статьи.</p>
+    @endforelse
+
+    <div class="pagination-wrap">
+        {{ $articles->onEachSide(1)->links('pagination::simple-default') }}
+    </div>
 @endsection
