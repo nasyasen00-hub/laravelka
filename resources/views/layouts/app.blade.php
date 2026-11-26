@@ -15,6 +15,7 @@
             <a href="{{ route('contacts') }}">Контакты</a>
             <a href="{{ route('gallery') }}">Галерея</a>
             <a href="{{ route('signin') }}">Регистрация</a>
+            <a href="{{ route('articles.index') }}">Статьи</a>
         </nav>
     </header>
 

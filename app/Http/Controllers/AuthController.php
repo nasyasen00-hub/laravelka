@@ -6,13 +6,13 @@ use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
-    // GET /signin — отдаёт страницу с формой
+    // get отдаёт страницу с формой
     public function create()
     {
         return view('auth.signin');
     }
 
-    // POST /signin — валидирует и возвращает JSON
+    // post валидирует и возвращает JSON
     public function registration(Request $request)
     {
         $validated = $request->validate([

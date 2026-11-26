@@ -15,4 +15,59 @@
         <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
         <a href="{{ route('articles.index') }}">← К списку</a>
     </p>
+
+
+    
+    <section style="margin-top: 40px; text-align: left;">
+        <h2>Комментарии ({{ $article->comments->count() }})</h2>
+
+        @if (session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
+
+        @forelse ($article->comments as $comment)
+            <div class="card" style="flex-direction: column;">
+                <p style="margin: 0 0 8px;">{{ $comment->text }}</p>
+                <p class="muted" style="margin: 0 0 8px;">
+                    {{ $comment->created_at->format('d.m.Y H:i') }}
+                </p>
+                <p style="margin: 0;">
+                    <a href="{{ route('comments.edit', $comment) }}" class="btn btn-small">Редактировать</a>
+                    <form action="{{ route('comments.destroy', $comment) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-small"
+                                onclick="return confirm('Удалить комментарий?')">Удалить</button>
+                    </form>
+                </p>
+            </div>
+        @empty
+            <p>Комментариев пока нет. Будь первым!</p>
+        @endforelse
+
+
+
+
+        <h3 style="margin-top: 24px;">Добавить комментарий</h3>
+
+        @if ($errors->any())
+            <div class="alert-error">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="{{ route('comments.store', $article) }}" method="POST">
+            @csrf
+            <div class="form-group">
+                <textarea name="text" rows="4" required
+                        placeholder="Ваш комментарий...">{{ old('text') }}</textarea>
+            </div>
+            <button type="submit" class="btn">Отправить</button>
+        </form>
+    </section>
 @endsection
+

@@ -7,21 +7,21 @@ use Illuminate\Http\Request;
 
 class ArticleController extends Controller
 {
-    // 1. Список с пагинацией
+    # список с пагинацией
     public function index()
     {
-        // По 5 статей на страницу, сортировка от новых к старым
+        # по 5 статей на страницу, сортировка от новых к старым
         $articles = Article::latest()->paginate(5);
         return view('articles.index', compact('articles'));
     }
 
-    // 2. Форма создания
+    # форма создания
     public function create()
     {
         return view('articles.create');
     }
 
-    // 3. Сохранение новой статьи
+    # сохранение новой статьи
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -38,19 +38,19 @@ class ArticleController extends Controller
             ->with('success', 'Статья успешно создана!');
     }
 
-    // 4. Просмотр одной статьи
+    # просмотр одной статьи
     public function show(Article $article)
     {
         return view('articles.show', compact('article'));
     }
 
-    // 5. Форма редактирования
+    # форма редактирования
     public function edit(Article $article)
     {
         return view('articles.edit', compact('article'));
     }
 
-    // 6. Обновление статьи
+    # обновление статьи
     public function update(Request $request, Article $article)
     {
         $validated = $request->validate([
@@ -67,7 +67,7 @@ class ArticleController extends Controller
             ->with('success', 'Статья обновлена!');
     }
 
-    // 7. Удаление статьи
+    # удаление статьи
     public function destroy(Article $article)
     {
         $article->delete();
