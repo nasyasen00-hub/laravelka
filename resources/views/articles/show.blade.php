@@ -12,7 +12,9 @@
     <p style="text-align: left; white-space: pre-line;">{{ $article->content }}</p>
 
     <p>
-        <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
+        @can('update', $article)
+            <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
+        @endcan
         <a href="{{ route('articles.index') }}">← К списку</a>
     </p>
 

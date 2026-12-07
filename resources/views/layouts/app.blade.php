@@ -14,8 +14,18 @@
             <a href="{{ route('about') }}">О нас</a>
             <a href="{{ route('contacts') }}">Контакты</a>
             <a href="{{ route('gallery') }}">Галерея</a>
-            <a href="{{ route('signin') }}">Регистрация</a>
             <a href="{{ route('articles.index') }}">Статьи</a>
+
+            @auth
+                <span style="color: #ffe3ee;">{{ auth()->user()->name }}</span>
+                <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                    @csrf
+                    <button type="submit" style="background:none; border:none; color:#ffe3ee; cursor:pointer; font-size:17px;">Выйти</button>
+                </form>
+            @else
+                <a href="{{ route('login') }}">Вход</a>
+                <a href="{{ route('register') }}">Регистрация</a>
+            @endauth
         </nav>
     </header>
 

@@ -42,6 +42,25 @@
         <p>Пока нет ни одной статьи.</p>
     @endforelse
 
+    @can('create', App\Models\Article::class)
+        <a href="{{ route('articles.create') }}" class="btn">+ Создать статью</a>
+    @endcan
+
+    <div class="card-actions">
+        @can('update', $article)
+            <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
+        @endcan
+
+        @can('delete', $article)
+            <form action="{{ route('articles.destroy', $article) }}" method="POST" style="margin: 0; display: inline-block;">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn btn-danger btn-small"
+                        onclick="return confirm('Удалить статью?')">Удалить</button>
+            </form>
+        @endcan
+    </div>
+    
     <div class="pagination-wrap">
         {{ $articles->onEachSide(1)->links('pagination::simple-default') }}
     </div>

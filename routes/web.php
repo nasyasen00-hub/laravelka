@@ -6,7 +6,6 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CommentController;
 
-Route::resource('articles', ArticleController::class);
 
 Route::get('/', [MainController::class, 'index'])->name('home');
 
@@ -25,8 +24,16 @@ Route::get('/contacts', function () {
 
 Route::get('/gallery', [MainController::class, 'gallery'])->name('gallery');
 
-Route::get('/signin', [AuthController::class, 'create'])->name('signin');
-Route::post('/signin', [AuthController::class, 'registration'])->name('signin.post');
+
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+
+Route::middleware('auth')->group(function () {
+    Route::resource('articles', ArticleController::class);
+});
 
 Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store');
 
