@@ -16,7 +16,22 @@
             <a href="{{ route('gallery') }}">Галерея</a>
             <a href="{{ route('articles.index') }}">Статьи</a>
 
+            @can('is-moderator')
+                <a href="{{ route('comments.moderation') }}">Модерация</a>
+            @endcan
+
             @auth
+                @php($notifications = auth()->user()->unreadNotifications)
+                <details class="notifications">
+                    <summary>Уведомления ({{ $notifications->count() }})</summary>
+                    <div class="notifications-list">
+                        @forelse ($notifications as $notification)
+                            <a href="{{ route('notifications.open', $notification->id) }}">{{ $notification->data['title'] }}</a>
+                        @empty
+                            <p>Новых уведомлений нет</p>
+                        @endforelse
+                    </div>
+                </details>
                 <span style="color: #ffe3ee;">{{ auth()->user()->name }}</span>
                 <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                     @csrf
@@ -28,6 +43,8 @@
             @endauth
         </nav>
     </header>
+
+    <div id="app"></div>
 
     <main>
         @yield('content')

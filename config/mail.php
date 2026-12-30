@@ -112,6 +112,9 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    // Почта модератора. Если не указана, письма уходят всем модераторам из БД
+    'moderator_address' => env('MAIL_MODERATOR_ADDRESS'),
+
     /*
     |--------------------------------------------------------------------------
     | Markdown Mail Settings

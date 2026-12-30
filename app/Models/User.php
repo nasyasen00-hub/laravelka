@@ -49,4 +49,27 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function scopeModerators($query)
+    {
+        return $query->whereRelation('role', 'name', 'moderator');
+    }
+
+    public function scopeReaders($query)
+    {
+        return $query->whereRelation('role', 'name', 'reader');
+    }
+
+    # куда слать письма для модераторов: адрес из .env или почта всех модераторов из БД
+    public static function moderatorEmails(): array
+    {
+        $address = config('mail.moderator_address');
+
+        return $address ? [$address] : static::moderators()->pluck('email')->all();
+    }
+
 }

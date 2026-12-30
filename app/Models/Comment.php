@@ -9,10 +9,20 @@ class Comment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['article_id', 'text'];
+    protected $fillable = ['article_id', 'user_id', 'text', 'is_approved'];
+
+    protected $casts = [
+        'is_approved' => 'boolean',
+    ];
 
     public function article()
     {
         return $this->belongsTo(Article::class);
+    }
+
+    # автор комментария
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

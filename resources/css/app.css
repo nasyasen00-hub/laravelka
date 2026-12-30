@@ -396,3 +396,82 @@ footer {
 footer p {
     margin: 4px 0;
 }
+
+/* Поле комментария */
+main form textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #e3bccb;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Выпадающий список уведомлений */
+.notifications {
+    position: relative;
+}
+
+.notifications summary {
+    color: #ffe3ee;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.notifications-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    width: 300px;
+    max-height: 320px;
+    margin-top: 10px;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(107, 31, 56, 0.25);
+}
+
+header nav .notifications-list a,
+.notifications-list p {
+    display: block;
+    margin: 0;
+    padding: 10px 14px;
+    color: var(--burgundy);
+    font-size: 15px;
+    border-bottom: 1px solid #f3d6e0;
+}
+
+header nav .notifications-list a:hover {
+    color: var(--burgundy);
+    background: var(--pink-bg);
+}
+
+/* Пуш-уведомление о новой статье */
+.push-alert {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    max-width: 340px;
+    padding: 16px 40px 16px 18px;
+    background: #fff;
+    border-left: 4px solid var(--burgundy-light);
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(107, 31, 56, 0.3);
+}
+
+.push-alert a {
+    color: var(--burgundy);
+}
+
+.push-close {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--burgundy);
+    font-size: 22px;
+    cursor: pointer;
+}

@@ -31,17 +31,22 @@
             <div class="card" style="flex-direction: column;">
                 <p style="margin: 0 0 8px;">{{ $comment->text }}</p>
                 <p class="muted" style="margin: 0 0 8px;">
+                    {{ $comment->user?->name ?? 'Автор неизвестен' }},
                     {{ $comment->created_at->format('d.m.Y H:i') }}
                 </p>
-                <p style="margin: 0;">
-                    <a href="{{ route('comments.edit', $comment) }}" class="btn btn-small">Редактировать</a>
-                    <form action="{{ route('comments.destroy', $comment) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-small"
-                                onclick="return confirm('Удалить комментарий?')">Удалить</button>
-                    </form>
-                </p>
+                <div class="card-actions" style="margin: 0;">
+                    @can('update-comment', $comment)
+                        <a href="{{ route('comments.edit', $comment) }}" class="btn btn-small">Редактировать</a>
+                    @endcan
+                    @can('delete-comment', $comment)
+                        <form action="{{ route('comments.destroy', $comment) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-small"
+                                    onclick="return confirm('Удалить комментарий?')">Удалить</button>
+                        </form>
+                    @endcan
+                </div>
             </div>
         @empty
             <p>Комментариев пока нет. Будь первым!</p>

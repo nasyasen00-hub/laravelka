@@ -5,6 +5,7 @@ use App\Http\Controllers\MainController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\NotificationController;
 
 
 Route::get('/', [MainController::class, 'index'])->name('home');
@@ -32,11 +33,22 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::middleware('auth')->group(function () {
-    Route::resource('articles', ArticleController::class);
+    Route::resource('articles', ArticleController::class)->except('show');
+
+    # просмотр статьи вынесен отдельно, чтобы посредник считал только его
+    Route::get('/articles/{article}', [ArticleController::class, 'show'])
+        ->name('articles.show')
+        ->middleware('log.article');
+
+    Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store');
+    Route::get('/comments/{comment}/edit', [CommentController::class, 'edit'])->name('comments.edit');
+    Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
+    Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
+
+    # модерация комментариев (права проверяются в контроллере)
+    Route::get('/comments/moderation', [CommentController::class, 'moderation'])->name('comments.moderation');
+    Route::patch('/comments/{comment}/accept', [CommentController::class, 'accept'])->name('comments.accept');
+    Route::delete('/comments/{comment}/reject', [CommentController::class, 'reject'])->name('comments.reject');
+
+    Route::get('/notifications/{id}', [NotificationController::class, 'open'])->name('notifications.open');
 });
-
-Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store');
-
-Route::get('/comments/{comment}/edit', [CommentController::class, 'edit'])->name('comments.edit');
-Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update');
-Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');

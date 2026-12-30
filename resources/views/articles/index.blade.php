@@ -5,9 +5,11 @@
 @section('content')
     <h1>Все новости</h1>
 
-    <p>
-        <a href="{{ route('articles.create') }}" class="btn">+ Создать статью</a>
-    </p>
+    @can('create', App\Models\Article::class)
+        <p>
+            <a href="{{ route('articles.create') }}" class="btn">+ Создать статью</a>
+        </p>
+    @endcan
 
     @if (session('success'))
         <div class="alert-success">{{ session('success') }}</div>
@@ -26,14 +28,18 @@
                 <p class="muted">{{ $article->created_at->format('d.m.Y H:i') }}</p>
                 <p>
                     <div class="card-actions">
-                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
-                        
-                        <form action="{{ route('articles.destroy', $article) }}" method="POST" style="margin: 0; display: inline-block;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-small"
-                                    onclick="return confirm('Удалить статью?')">Удалить</button>
-                        </form>
+                        @can('update', $article)
+                            <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
+                        @endcan
+
+                        @can('delete', $article)
+                            <form action="{{ route('articles.destroy', $article) }}" method="POST" style="margin: 0; display: inline-block;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-small"
+                                        onclick="return confirm('Удалить статью?')">Удалить</button>
+                            </form>
+                        @endcan
                     </div>
                 </p>
             </div>
@@ -42,25 +48,6 @@
         <p>Пока нет ни одной статьи.</p>
     @endforelse
 
-    @can('create', App\Models\Article::class)
-        <a href="{{ route('articles.create') }}" class="btn">+ Создать статью</a>
-    @endcan
-
-    <div class="card-actions">
-        @can('update', $article)
-            <a href="{{ route('articles.edit', $article) }}" class="btn btn-small">Редактировать</a>
-        @endcan
-
-        @can('delete', $article)
-            <form action="{{ route('articles.destroy', $article) }}" method="POST" style="margin: 0; display: inline-block;">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger btn-small"
-                        onclick="return confirm('Удалить статью?')">Удалить</button>
-            </form>
-        @endcan
-    </div>
-    
     <div class="pagination-wrap">
         {{ $articles->onEachSide(1)->links('pagination::simple-default') }}
     </div>
